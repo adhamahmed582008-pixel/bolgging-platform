@@ -3,52 +3,61 @@ margin for spaces around items
 padding is for spaces inside items 
 box-sizing = border-box let content,padding,border included
 */
-*{
+* {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
-html{
+
+html {
     background: #0d1117;
     font-style: italic;
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
     scroll-behavior: smooth;
 }
+
 /*overflow-x is for keeping the page from expanding horizontally  */
-body{
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+body {
+    font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
     background-color: #0d1117;
     color: #258832;
-    line-height: 1.80;
+    line-height: 1.8;
     overflow-x: hidden;
 }
+
 /*no decoration no line under link */
-a{
+a {
     color: blue;
     text-decoration: none;
 }
-img{
+
+img {
     max-width: 100;
 }
-ul{
-    list-style: none ;
+
+ul {
+    list-style: none;
 }
+
 /* for html tags that will be hide */
-[hidden]{
+[hidden] {
     display: none;
 }
+
 /*
     may be named container too  
     margin-inline centers the items vertically
 */
-.box{
-    width: min(1152px,90.7%);
-    margin-inline: auto ;
+.box {
+    width: min(1152px, 90.7%);
+    margin-inline: auto;
 }
+
 /*add 93px form up and down and 0 form right and left    */
-section{
+section {
     padding: 93px 0;
 }
+
 p,
 h1,
 h2,
@@ -58,6 +67,7 @@ h5,
 h6 {
     text-wrap: balance;
 }
+
 /*
 flex is a part of flexbox that allow items to take space from parent
 display flex change items into flex container so items get arranged into the flexbox 
@@ -88,11 +98,41 @@ border (thickness,type,color)=
     border: 1px solid #ccc;
     position: relative;
 }
+
 .nav-links {
     gap: 10px;
     list-style: none;
     flex-wrap: wrap;
     display: flex;
+}
+/*
+control the shape of scrollbar
+:: => is a pseudo element (a way of targeting item without doing new html element for it )
+-webkit- => is vendor prefix ()
+*/
+::-webkit-scrollbar{
+    width: 10px;
+}
+/*
+change the scrollbar track color 
+*/
+::-webkit-scrollbar-track{
+    background-color: black;
+}
+/*
+change the moving part color 
+*/
+::-webkit-scrollbar-thumb{
+    background: green;
+}
+/*
+when touching the moving part it turns blue 
+*/
+::-webkit-scrollbar-thumb:hover{
+    background: blue;
+}
+::-webkit-scrollbar-thumb:hover{
+    cursor:pointer;
 }
 /*
 bonus idea 
@@ -103,14 +143,23 @@ z-index (z-axis ) that is above the other ones
 flex let both curtains each takes half of the page so it seems to be splitted
 */
 #curtain {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 999;
-            display: flex;
-        }
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 999;
+    display: flex;
+}
+#progressbar{
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0;
+    background: linear-gradient(90deg, green, blue);
+    z-index: 1100;
+}
 /* 
 right and lef indicates both sides of the curtain
 width each one takes 50% (inherited)
@@ -121,38 +170,42 @@ background-position center let the image get to the middle even if it is cut
 fixed to stuck to the page so it do not move without order 
 transition transform 1.5s move between to stats during 1.5s
 */
-        .left,
-        .right {
-            width: 50%;
-            height: 100%;
-            background-color: #5b0f8a;
-            background-image: url("Images/Red Curtain Loop Preview.avif");
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            transition: transform 1.5s;
-        }
+.left,
+.right {
+    width: 50%;
+    height: 100%;
+    background-color: #5b0f8a;
+    background-image: url("Images/Red Curtain Loop Preview.avif");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    transition: transform 1.5s;
+}
+
 /*
 look it needs to be an item with id curtains carrying class called open inside this item two items one with class right and the other is left 
 translateX move the curtains on x-axis
 */
-        #curtain.open .left {
-            transform: translateX(-100%);
-        }
+#curtain.open .left {
+    transform: translateX(-100%);
+}
+
 /*
 look it needs to be an item with id curtains carrying class called open inside this item two items one with class right and the other is left 
 translateX move the curtains on x-axis
 */
-        #curtain.open .right {
-            transform: translateX(100%);
-        }
+#curtain.open .right {
+    transform: translateX(100%);
+}
+
 /*
 same idea as above (curtain has a class called hidden )
 none hide it completely 
 */
-        #curtain.hidden {
-            display: none;
-        }
+#curtain.hidden {
+    display: none;
+}
+
 /*
 string indicates the rope of the curtain
 fixed to keep the rope in its place even during scrolling 
@@ -161,41 +214,45 @@ column so items get vertical treatment
 center so the ball become on the rope 
 cursor pointer changes the (mouse indicator when hovering on the rope )
 */
-        #string {
-            position: fixed;
-            top: 0;
-            right: 40px;
-            z-index: 1000;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            cursor: pointer;
-        }
+#string {
+    position: fixed;
+    top: 0;
+    right: 40px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+}
+
 /*
 needs class hidden to the string 
 hide the rope after finishing its job 
 */
-        #string.hidden {
-            display: none;
-        }
+#string.hidden {
+    display: none;
+}
+
 /*
 line indicates the rope body 
 it has a width of 2px
 transition height 0.5s means that the rope is pulled upward in 0.5s
 */
-        .line {
-            width: 2px;
-            height: 80px;
-            background: #ffffff;
-            transition: height 0.5s;
-        }
+.line {
+    width: 2px;
+    height: 80px;
+    background: #ffffff;
+    transition: height 0.5s;
+}
+
 /*
 string must have a class called pulled with a class called line 
 this changes the string height after pulling as if it has got stretched 
 */
-        #string.pulled .line {
-            height: 170px;
-        }
+#string.pulled .line {
+    height: 170px;
+}
+
 /*
 the ball at the end of the string 
 a ball with width of 26px,height of 26px(gives square shape)
@@ -204,13 +261,10 @@ background radial-gradient gives a graduation in color of the ball
 at 30% 30% indicates the start of graduation in colors 30% form right and 30% from left 
 add shadow to the ball (x,y,blur,color)
 */
-        .ball {
-            width: 26px;
-            height: 26px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 30% 30%,
-                    #0bd157,
-                    #035a24 45%,
-                    #052301);
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
-        }
+.ball {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #0bd157, #035a24 45%, #052301);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
