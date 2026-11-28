@@ -1,75 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fcds experience</title>
-  <!-- Link main stylesheet -->
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fcds experience</title>
+    <!-- Link main stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 </head>
+
 <body>
-  <!-- Top navigation bar -->
-  <header id="navbar">
-    <a href="Index.html" class="logo">&lt;Fcds experience /&gt;</a>
-    <nav>
-      <a href="#hero">Home</a>
-      <a href="#latest-blogs">Blogs</a>
-      <a href="dashboard.html">Dashboard</a>
-    </nav>
-  </header>
+    <!-- written by Adham  -->
+    <!-- curtains -->
+    <div id="curtain">
+        <div class="left"></div>
+        <div class="right"></div>
+    </div>
+    <!-- string and ball -->
+    <div id="string">
+        <div class="line"></div>
+        <div class="ball"></div>
+    </div>
+    <!-- scroll progress bar -->
+    <div id="progressbar"></div>
+    <!-- written by Fatma  -->
+    <!-- Top navigation bar -->
+    <header id="navbar" class="navbar">
+        <a href="Index.html" class="logo">&lt;FCDS<span>experience</span>/&gt;</a>
+        <nav>
+            <ul class="nav-links">
+                <li class="glowing_glorp"></li>
+                <li><a href="#hero" title="Home"><i class="fa-solid fa-house"></i></a></li>
+                <li><a href="#latest-blogs" title="Blogs"><i class="fa-solid fa-book-open"></i></a></li>
+                <li><a href="dashboard.html" title="Dashboard"><i class="fa-solid fa-pen"></i></a></li>
+            </ul>
+        </nav>
+    </header>
 
-  <main>
-    <!-- Hero section with greeting, title, buttons, and code card -->
-    <section id="hero">
-      <div class="hero-content">
-        <p id="dynamic-greeting">Good evening, developer</p>
-        <h1>Code, Learn &amp; <span>Share</span> Your Journey</h1>
-        <p>A blogging platform built by computer science students, for computer science students. Read tutorials, publish your projects and build your own profile.</p>
-        <div class="hero-actions">
-          <a href="#latest-blogs" class="btn-primary">Read Blogs</a>
-          <a href="dashboard.html" class="btn-secondary">Write a Post</a>
-        </div>
-      </div>
+    <main>
+        <!-- Hero section with greeting, title, buttons, and code card -->
+        <section id="hero">
+            <div class="hero-content">
+                <p id="dynamic-greeting">Good evening, developer</p>
+                <h1>Code, Learn &amp; <span>Share</span> Your Journey</h1>
+                <p>A blogging platform built by computer science students, for computer science students. Read
+                    tutorials, publish your projects and build your own profile.</p>
+                <div class="hero-actions">
+                    <a href="#latest-blogs" class="btn-primary">Read Blogs</a>
+                    <a href="dashboard.html" class="btn-secondary">Write a Post</a>
+                </div>
+            </div>
+        </section>
 
-    <!-- Latest blogs section with search bar and dynamic list -->
-    <section id="latest-blogs">
-      <h2>// Latest Blogs</h2>
-      <p>Fresh posts written by our students.</p>
-      <input type="search" id="blog-search" placeholder="Search by title or tag..." />
-      <!-- Blog cards will be loaded here by JavaScript -->
-      <div id="blogs-container"></div>
-    </section>
+        <!-- Latest blogs section with search bar and dynamic list -->
+        <section id="latest-blogs">
+            <h2>// Latest Blogs</h2>
+            <p>Fresh posts written by our students.</p>
+            <input type="search" id="blog-search" placeholder="Search by title or tag..." />
+            <!-- Blog cards will be loaded here by JavaScript -->
+            <div id="blogs-container"></div>
+        </section>
 
-    <!-- Feature cards section -->
-    <section id="why-Fcds experience">
-      <h2>// Why Fcds experience?</h2>
-      <p>Everything you need to start writing.</p>
-      <div class="features-grid">
-        <article class="feature-card">
-          <h3>Code Snippets</h3>
-          <p>Share tutorials and code that your peers can learn from.</p>
-        </article>
-        <article class="feature-card">
-          <h3>Your Profile</h3>
-          <p>Every writer gets a profile page that lists their published posts.</p>
-        </article>
-        <article class="feature-card">
-          <h3>Dashboard</h3>
-          <p>Create, edit and delete your posts from one clean workspace.</p>
-        </article>
-      </div>
-    </section>
-  </main>
+        <!-- Feature cards section -->
+        <section id="why-Fcds-experience">
+            <h2>// Why FCDS experience?</h2>
+            <p>Everything you need to start writing.</p>
+            <div class="features-grid">
+                <article class="feature-card">
+                    <h3>Code Snippets</h3>
+                    <p>Share tutorials and code that your peers can learn from.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Your Profile</h3>
+                    <p>Every writer gets a profile page that lists their published posts.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Dashboard</h3>
+                    <p>Create, edit and delete your posts from one clean workspace.</p>
+                </article>
+            </div>
+        </section>
+    </main>
 
-  <!-- Footer with copyright year -->
-  <footer>
-    <p>&copy; <span id="copyright-year"></span> Fcds experience. All rights reserved.</p>
-  </footer>
+    <!-- Footer with copyright year -->
+    <footer>
+        <p>&copy; <span id="copyright-year"></span> FCDS experience. All rights reserved.</p>
+    </footer>
 
-  <!-- Scroll back to top button -->
-  <button type="button" id="back-to-top" aria-label="Back to top">↑</button>
+    <!-- Scroll back to top button -->
+    <button type="button" id="back-to-top" aria-label="Back to top">↑</button>
 
-  <!-- Link main JavaScript file -->
-  <script src="Script.js"></script>
+    <!-- Link main JavaScript file -->
+    <script src="Script.js"></script>
 </body>
+
 </html>
