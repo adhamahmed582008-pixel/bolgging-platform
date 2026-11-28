@@ -24,10 +24,16 @@
     </div>
     <!-- scroll progress bar -->
     <div id="progressbar"></div>
-    <!-- written by Fatma  -->
     <!-- Top navigation bar -->
     <header id="navbar" class="navbar">
-        <a href="Index.html" class="logo">&lt;FCDS<span>experience</span>/&gt;</a>
+        <a href="index.html" class="logo">
+            <!-- logo -->
+            <span class="brackets">&lt;</span>
+            <span class="fcds">FCDS</span>
+            <span class="experience">Experience</span>
+            <span class="brackets">&gt;</span>
+        </a>
+        <!-- nav links  -->
         <nav>
             <ul class="nav-links">
                 <li class="glowing_glorp"></li>
@@ -36,15 +42,21 @@
                 <li><a href="dashboard.html" title="Dashboard"><i class="fa-solid fa-pen"></i></a></li>
             </ul>
         </nav>
+        <!-- light/dark mode  -->
+        <button id="theme_button" class="theme_button" title="change theme">
+            <i class="fa-solid fa-sun"></i>
+            <i class="fa-solid fa-moon"></i>
+        </button>
     </header>
-
+    <!-- written by Fatma  -->
     <main>
         <!-- Hero section with greeting, title, buttons, and code card -->
         <section id="hero">
             <div class="hero-content">
                 <p id="dynamic-greeting">Good evening, developer</p>
                 <h1>Code, Learn &amp; <span>Share</span> Your Journey</h1>
-                <p>A blogging platform built by computer science students, for computer science students. Read
+                <p class="small">A blogging platform built by computer science students, for computer science students.
+                    Read
                     tutorials, publish your projects and build your own profile.</p>
                 <div class="hero-actions">
                     <a href="#latest-blogs" class="btn-primary">Read Blogs</a>
@@ -92,7 +104,7 @@
     <button type="button" id="back-to-top" aria-label="Back to top">↑</button>
 
     <!-- Link main JavaScript file -->
-    <script src="Script.js"></script>
+    <script src="script.js"></script>
 </body>
 
 </html>
