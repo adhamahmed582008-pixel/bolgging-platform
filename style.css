@@ -13,22 +13,104 @@ html {
     background: #0d1117;
     font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
     scroll-behavior: smooth;
-    
+
 }
+
 html::-webkit-scrollbar {
-    display: none; /* Chrome, Edge, Safari */
+    display: none;
+    /* Chrome, Edge, Safari */
 }
+
 /*overflow-x is for keeping the page from expanding horizontally  */
 body {
     font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
     min-height: 100vh;
-    background: linear-gradient(rgba(5, 10, 15, 0.60)),
-        url("Images/robynne-o-HOrhCnQsxnQ-unsplash\ \(1\).jpg");
+
+    position: relative;
+    isolation: isolate;
+
+    color: white;
+    line-height: 1.6;
+
+    transition: color 0.6s ease;
+}
+
+/* Dark Mode Background */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
-    color: snow;
-    line-height: 1.6;
+
+    transition: opacity 0.8s ease;
+}
+
+/* Dark Background */
+body::before {
+    background-image:
+        linear-gradient(rgba(8, 13, 20, 0.35)),
+        url("Images/Cool-Toned Neon Light Installation.png");
+
+    opacity: 1;
+}
+
+/* Light Background */
+body::after {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.45)),
+        url("Images/Luminous\ Icy\ Light\ Curtain\ Installation.png");
+
+    opacity: 0;
+}
+
+/* Light Mode */
+body.light-mode::before {
+    opacity: 0;
+}
+
+body.light-mode::after {
+    opacity: 1;
+}
+
+/* Light Mode Text */
+body.light-mode {
+    color: #29213A;
+}
+
+/* Logo */
+body.light-mode .fcds {
+    color: #7045A0;
+    text-shadow: none;
+}
+
+/* Greeting */
+body.light-mode #dynamic-greeting {
+    color: #7651A8;
+    text-shadow: none;
+}
+
+/* Navigation */
+body.light-mode .nav-links {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(80, 60, 110, 0.2);
+}
+
+/* Navigation Icons */
+body.light-mode .nav-links a {
+    color: #514267;
+}
+
+body.light-mode .nav-links a:hover {
+    color: #8B5CC7;
+}
+
+.small {
+    font-weight: bold;
 }
 
 /*no decoration no line under link */
@@ -72,6 +154,7 @@ h4,
 h5,
 h6 {
     text-wrap: balance;
+    font-weight: bold;
 }
 
 /*
@@ -84,18 +167,22 @@ display flex change items into flex container so items get arranged into the fle
 justify-content center (flex main direction is row ) center let items be in the middle 
 align-items center let items be centered on the row level of flex 
 gap is the space between items inside flex container
+fr is fraction and takes space from grid 
 */
 .navbar {
     position: fixed;
     top: 16px;
     left: 0;
     right: 0;
-    width: min(900px, 92%);
+
+    width: min(1100px, 92%);
     margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
+
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+
     align-items: center;
-    gap: 15px;
+
     z-index: 998;
 }
 
@@ -153,10 +240,14 @@ movement time is 0.5 from left
     height: 46px;
     border-radius: 14px;
     background: linear-gradient(135deg, rgba(37, 136, 50, 0.45), transparent);
-    border: 1px solid #258832;
-    box-shadow: 0 0 22px #258832, inset 0 0 12px rgba(255, 255, 255, 0.2);
+    border: 1px solid #ff2bd6;
+    box-shadow: 0 0 22px #ff2bd6, inset 0 0 12px rgba(255, 255, 255, 0.2);
     pointer-events: none;
     transition: left 0.5s;
+}
+
+.navbar nav {
+    justify-self: center;
 }
 
 /*
@@ -172,12 +263,24 @@ vh stands for viewport height
 
 /*
 nowrap so text do not  get wrapped
+self target the item it self  
 */
 .logo {
-    color: #258832;
-    font-size: 22px;
+    justify-self: start;
+
+}
+
+
+.fcds {
+    color: #00f0ff;
+    text-shadow: 0 0 12px rgba(0, 240, 255, 0.6);
+}
+
+#dynamic-greeting {
+    color: #ffe53b;
+    text-shadow: 0 2px 8px #000000;
     font-weight: bold;
-    white-space: nowrap;
+    font-size: large
 }
 
 .nav-links a {
@@ -215,6 +318,13 @@ so it apply changes
         width: 38px;
         height: 38px;
     }
+
+    .nav-links {
+        gap: 3px;
+        padding: 5px;
+    }
+
+
 }
 
 /*
@@ -227,11 +337,42 @@ upper moving bar (work with js but not done yet )
     height: 3px;
     width: 0;
     background: linear-gradient(90deg, green, blue);
-    z-index: 1100;
+    z-index: 998;
 }
 
 /*
-bonus idea 
+
+*/
+#back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    font-size: 20px;
+    background: #47d547;
+    color: white;
+    display: none;
+    transition: transform 0.3s, background 0.3s;
+    z-index: 997;
+}
+
+/*  
+show is a class add by js 
+*/
+#back-to-top.show {
+    display: block;
+}
+
+#back-to-top:hover {
+    transform: translateY(-5px);
+}
+
+
+/*
+(creativity bonus idea)
 position fixed so it remain constant to the browser size and remain in its place 
 top 0 to start from the high up of the page 
 width 100 to cover the entire page 
@@ -355,4 +496,87 @@ add shadow to the ball (x,y,blur,color)
     border-radius: 50%;
     background: radial-gradient(circle at 30% 30%, #0bd157, #035a24 45%, #052301);
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+/* light and dark button (bonus) */
+/* 
+transition: all 0.4s ease;
+all for all items that has transition
+ease so it move smoothly
+*/
+.theme_button {
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 14px;
+
+    background: rgba(20, 28, 40, 0.8);
+
+    color: #B197FC;
+    font-size: 20px;
+
+    cursor: pointer;
+
+    transition: all 0.4s ease;
+}
+
+.theme_button {
+    transform: none;
+}
+/*
+let button be at the end of the grid 
+*/
+.theme_button {
+    justify-self: end;
+    position: relative;
+    z-index: 1001;
+}
+
+/* Light Mode Button */
+/*
+inter body then class light mode (made by js classlist.toggle (toggle looks for class if found remove it else add it so it seems as you add class light mode in body ) )
+so it is a selection of theme_button inside body that has class light mode 
+*/
+body.light-mode .theme_button {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(80, 60, 110, 0.2);
+    color: #E6A817;
+}
+
+/* Dark Mode: Show Sun */
+/*
+block so sun appears as next click return to light mode (by js)
+*/
+.theme_button .fa-sun {
+    display: block;
+}
+/*
+none hide moon as i am in dark mode 
+*/
+.theme_button .fa-moon {
+    display: none;
+}
+
+/* Light Mode: Show Moon */
+/*
+opposite of the one above 
+*/
+body.light-mode .theme_button .fa-sun {
+    display: none;
+}
+
+body.light-mode .theme_button .fa-moon {
+    display: block;
+}
+
+/* Icon Animation */
+/*
+so witching between both icons it smooth
+*/
+.theme_button i {
+    transition: transform 0.5s ease;
 }
