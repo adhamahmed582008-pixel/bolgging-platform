@@ -10,6 +10,7 @@ after time is done it add a new class
 )
 )
 */
+/* curtains is a creativity bonus */ 
 const curtain = document.getElementById("curtain");
 const string = document.getElementById("string");
 string.addEventListener("click", function () {
@@ -38,7 +39,7 @@ look for a by querySelector
 `${}` is called template literal 
 .style.di = `${li.offset.di}px` style target css file di is the thing i want to get (offSetLeft) get the distance between it and its parent measured in px
 width return with its content padding and border 
-*/ 
+*/
 function moveglowing_glorp(li) {
     const a = li.querySelector("a");
     glowing_glorp.style.left = `${li.offsetLeft}px`;
@@ -57,22 +58,22 @@ function activeItem() {
 a function for updating navbar
 */
 function updateActiveNav() {
-    
+
     let currentId = "hero";
     sectionIds.forEach((id) => {
         const section = document.getElementById(id);
         if (section) currentId = id;
     });
-/*
-classList.toggle adds or removes class according to condition 
-a.getAttribute("href") get herf inside a 
-then compare with current id 
-if true add class active else remove class active
-moveglowing_glorp(activeItem()) active the moving light by sending the result 
-*/
+    /*
+    classList.button adds or removes class according to condition 
+    a.getAttribute("href") get herf inside a 
+    then compare with current id 
+    if true add class active else remove class active
+    moveglowing_glorp(activeItem()) active the moving light by sending the result 
+    */
     navItems.forEach((li) => {
         const a = li.querySelector("a");
-        a.classList.toggle("active", a.getAttribute("href") === `#${currentId}`);
+        a.classList.theme_Button("active", a.getAttribute("href") === `#${currentId}`);
     });
     moveglowing_glorp(activeItem());
 }
@@ -80,10 +81,81 @@ moveglowing_glorp(activeItem()) active the moving light by sending the result
 to move light with mouse 
 i go over all navbar links then add event mouseenter so when mouse enter the area of navbar it can move the light
 mouseleave let the light stay at the active place 
-*/ 
+*/
 navItems.forEach((li) => {
     li.addEventListener("mouseenter", () => moveglowing_glorp(li));
     li.addEventListener("mouseleave", () => moveglowing_glorp(activeItem()));
 });
+// making the upper progressbar 
+// get the progressbar by id 
+const progressbar = document.getElementById("progressbar");
+// add an event for the whole page that target the scrolling 
+window.addEventListener("scroll", function () {
+    // subtract whole pageHeight - webpageHeight 
+    const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+    // record the height the user move inside page  
+    const scrollPosition = window.scrollY;
+    // i want to know where user reached in the page in %   
+    const scrollPercentage = (scrollPosition / scrollHeight) * 100;
+    // style control css using js so color moves when % change 
+    progressbar.style.width = `${scrollPercentage}%`
+})
+// back to top button 
+const BackToTop = document.getElementById("back-to-top");
+// add event so it appears and disappears 
+window.addEventListener("scroll", function () {
+    // 300 measured in pixel (px)
+    if (window.scrollY > 300) {
+        // add class called show so button appears 
+        BackToTop.classList.add("show")
+    } else {
+        // remove class called show so button disappear  
+        BackToTop.classList.remove("show")
+    }
+});
+// add event so when i click on it it returns me back to the top  
+BackToTop.addEventListener("click", function () {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    })
+})
+/* light and dark button (bonus) */ 
+// get item by its id 
+const themeButton = document.getElementById("theme_button");
+
+// localStorage save the change on user device only 
+//get item gets the value inside the string 
+// it is used as a key to store and get back the value from localstorage  
+const savedTheme = localStorage.getItem("theme");
+
+// target the body then classes inside 
+// toggle add or remove classes
+// the class that i am looking for is light-mode 
+// check if saved value === light 
+// apply light-mode
+// remove light-mode
+document.body.classList.toggle("light-mode", savedTheme === "light");
+// add event occur when clicking 
+themeButton.addEventListener("click", function () {
+
+// each click change the page theme 
+// as it look if class light-mode is found remove it 
+// if not add it 
+    document.body.classList.toggle("light-mode");
+
+// contains check if it contains class or no 
+// found === true
+// no === false 
+    const isLight = document.body.classList.contains("light-mode");
+// setItem store value inside localstorage 
+// if value === true store light
+// false store dark 
+    if(isLight === true ){
+        localStorage.setItem("theme","light")
+    }else{
+        localStorage.setItem("theme","dark")
+    }
 
 
+});
