@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Fcds Experience - Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <!--google fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!--icons used -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+<body>
+    <!--header-->
+  <header class="header">
+<a href="index.html" class="logo">
+    <i class="fa-solid fa-graduation-cap"></i> Fcds Experience 
+</a>
+<!--زرار الموبايل-->
+<button type="button" class="menu-toggle" id="menuToggle"></button>
+
+<!--nav -->
+<nav class="nav " id="nav">
+<ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#blog">Blog</a></li>
+    <li><a href="dashboard.html" class="active">Dashboard</a></li>
+    <li><a href="#contact">contact</a></li>
+</ul>
+</nav>
+</header>
+<!--page title & stats-->
+<main class="dashboard">
+    <div class="page-heading">
+        <p>Manage posts & authors of Fcds Experience</p>
+</div>
+<!---->
+ <!--js-->
+<div id="StatusMessage" class="status-message"></div>
+
+<!--total posts&authors-->
+<section class="stats">
+    <div class="stat-card">
+        <i class="fa-solid fa-file-lines stat-icon"></i>
+<h3>Total posts</h3>
+<p id="postscount">0</p>
+</div>
+    <div class="stat-card">
+        <i class="fa-solid fa-users stat-icon"></i>
+<h3>ِAuthors</h3>
+<p id="authorscount">0</p>
+</div>
+</section>
+    <!---->
+
+
+<!--post form-->
+<section class="forms">
+    <form id="postform" class="card">
+<h2 id="postformtitle">Add post</h2>
+<input type="hidden" id="postid">
+<!--post form-->
+<div class="form-group">
+    <label for="posttitle">Title</label>
+    <input type="text" id="posttitle" placeholder="Post Title" required>
+    <small class="error" id="posttitleerror"></small>
+</div>
+<!--tag form-->
+<div class="form-group">
+    <label for="tag">Tag</label>
+    <input type="text" id="tag" placeholder=" ex: coding" required>
+<small class="error" id="tagerror"></small>
+</div>
+<!-- الكاتب-->
+<div class="form-group">
+    <label for="postauthor">Author</label>
+    <Select id="postauthor" required>
+        <option value="">Select an author</option>
+    </Select>
+    <small class="error" id="postauthorerror"></small>
+</div>
+<!--el experience-->
+<div class="form-group">
+    <label for="postcontent">Content</label>
+    <textarea id="postContent" row="5" placeholder="Write your Experience here" required></textarea>
+<small class="error" id="postcontent"></small>
+</div>
+<!--save post botton-->
+<div class="form-action">
+<button type="submit" class="btn btn-primary" id="postSubmitBtn">
+    <i class="fa-solid fa-floopy-disk"></i>
+    <span id="postsubmittext">Save Post</span>
+</button>
+<button type="button" class="btn btn-secondary" id="postcancelbtn">
+    <i class="fa-solid fa-xmark"></i> Cancel
+</button>
+</div> 
+    </form>
+    <!--author form-->
+    <form id="authorform" class="card">
+        <h2>Add Author</h2>
+        <div class="form-group">
+            <label for="authorname">Name</label>
+            <input type="text" id="authorname" placeholder="Mariyam yasser" required>
+            <small class="error" id="authornameerror"></small>
+        </div>
+        <div class="form-group">
+            <label for="authoremail">Email</label>
+            <input type="text" id="authoremail" placeholder="fcds.MariemYasser270327@alexu.edu.eg" required>
+            <small class="error" id="authoremailerror"></small>
+        </div>
+        
+<div class="form-group">
+    <button type="submit" class="btn btn-primary">
+        <i class="fa-solid fa-user-plus"></i> Save Author
+    </button>
+</div>
+    </form>
+</section>
+</main>
+<!--علشان لما ندوس على كونتكت فوق ننزل لاخر الصفحة-->
+<footer class="footer" id="contact">
+    <!--تقسيم الصفحة من تحت لتلاتة اعمدة-->
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h3>Fcds Experience</h3>
+            <p> Safe place for fcds students to share stories & experiences</p>
+        </div>
+        <!--تاني  عمود-->
+        <div class="footer-col">
+            <h3>Useful links</h3>
+            <ul>
+                
+          <li><a href="index.html#blog">Blog</a></li>
+          <li><a href="https://www.facebook.com/FCDS.AlexU">Facebook page</a></li>
+          <li><a href="https://www.facebook.com/groups/955617392857704">جروب شئون الطلاب والتعليم  </a></li>
+        
+            </ul>
+        </div>
+        <!--تالت عمود-->
+        <div class="footer-col">
+        <h3>Contact</h3>
+        <ul>
+          <li><i class="fa-solid fa-envelope"></i> fcds.experience@gmail.com</li>
+          <li><i class="fa-solid fa-location-dot"></i> Faculty of Computers and Data Science</li>
+        </ul>
+      </div>
+    </div>
+    <p class="copyright">&copy; <span id="year">2026</span> FCDS Experience. All rights reserved.</p>
+  </footer>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
