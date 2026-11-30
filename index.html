@@ -11,6 +11,10 @@
 </head>
 
 <body>
+    <!-- loading screen-->
+    <div id="loading-screen">
+        <div class="loader"></div>
+    </div>
     <!-- written by Adham  -->
     <!-- curtains -->
     <div id="curtain">
@@ -62,6 +66,20 @@
                     <a href="#latest-blogs" class="btn-primary">Read Blogs</a>
                     <a href="dashboard.html" class="btn-secondary">Write a Post</a>
                 </div>
+                <!--code box-->
+                <div class="code-box">
+                    <div class="code-header">
+                        <div class="window-dots">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <span class="file-name">hallo.js</span>
+                        <button type="button"id="copy-code-btn">Copy</button>
+                        </div>
+                    <pre><code id="code-snippet">const student = "FCDS"</code>
+                console.log("welcome"+student) ;</code></pre>
+                </div>
             </div>
         </section>
 
@@ -73,6 +91,10 @@
             <!-- Blog cards will be loaded here by JavaScript -->
             <div id="blogs-container"></div>
         </section>
+        <!--success message-->
+        <div id="success-message" class="success-message"hidden>
+        <p>post submitted successfully!</p>
+        </div>
 
         <!-- Feature cards section -->
         <section id="why-Fcds-experience">
@@ -96,6 +118,12 @@
     </main>
 
     <!-- Footer with copyright year -->
+     <!-- full blog read-->
+    <div id="blog-modal" hidden>
+        <button type="button"id="close-modal">x</button>
+        <h2 id="modal-title"></h2>
+        <p id="modal-body"></p>
+    </div>
     <footer>
         <p>&copy; <span id="copyright-year"></span> FCDS experience. All rights reserved.</p>
     </footer>

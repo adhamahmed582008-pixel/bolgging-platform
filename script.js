@@ -159,3 +159,50 @@ themeButton.addEventListener("click", function () {
 
 
 });
+/*
+get element by id get the elemet with this id from html new data().gethours() get the current hour from 0 to 23
+text content is the text inside the element
+*/
+const greeting = document.getElementById("dynamic-greeting");
+const currentHour = new Date().getHours();
+if(greeting){
+    if (currentHour < 12) {
+        greeting.textContent = "Good Morning, developer!";
+    } else if (currentHour < 18) {
+        greeting.textContent = "Good Afternoon, developer!";
+    } else {
+        greeting.textContent = "Good Evening, developer!";
+    }
+}
+/*
+setinterval repeats a function every set number of slice of time (0,index) takes part  ot the text from start to 
+index stops the time when  text finish
+*/
+const typingElement = document.getElementById("typing-text");
+if (typingElement) {
+    const text = typingElement.textContent.trim();
+    let index = 0;
+    typingElement.textContent = "";
+    const time = setInterval(function() {
+        if (index < text.length) {
+            typingElement.textContent += text[index];
+            index++;
+        } else {
+            clearInterval(time);
+        }
+    }, 100); // Adjust the speed of typing by changing the interval time
+}
+/*code box copy button*/
+const copyButton = document.getElementById("copy-button");
+const codesnippet = document.getElementById("code-snippet");
+if (copyButton && codesnippet) {
+    copyButton.addEventListener("click", function () {
+        const codeText = codesnippet.textContent;
+        navigator.clipboard.writeText(codeText)
+        copyButton.textContent = "Copied!";
+        setTimeout(function () {
+            copyButton.textContent = "Copy";
+        }, 2000);
+    });
+}
+
